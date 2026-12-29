@@ -1,0 +1,80 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palani Stores — Fashion, Electronics & Mobiles</title>
+<meta name="description" content="Shop the latest dresses, streetwear, audio gear and phones at Palani Stores. Spin your favourite looks in our interactive 3D studio.">
+<link rel="icon" href="{% static 'mark.svg' %}">
+<link rel="preload" href="{% static 'fonts/dm-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'store.css' %}?v={{ revision }}">
+<script defer src="{% static 'store.js' %}?v={{ revision }}"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.8"/><path d="m16.5 16.5 5 5"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 13.8 2 8.4 2 2.8 8.6 1 12 6.2 15.4 1 22 2.8 22 8.4 22 13.8 15 18 12 21Z"/></symbol>
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M5.8 7h12.4c1 0 1.4.6 1.5 1.5l1 11a2 2 0 0 1-2 2.1H5.3a2 2 0 0 1-2-2.1l1-11C4.4 7.6 4.8 7 5.8 7Z"/><path d="M8.7 9V5.7a3.3 3.3 0 0 1 6.6 0V9"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+ <symbol id="trend" viewBox="0 0 24 24"><path d="m2 18 7-8 5 5 8-10M14 5h8v8"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 0Q13 11 24 12 13 13 12 24 11 13 0 12 11 11 12 0"/></symbol>
+</svg>
+<header class="shell">
+ <button class="icon mobile" data-action="menu" aria-label="Open menu"><svg><use href="#menu"/></svg></button>
+ <a href="/" class="brand"><img src="{% static 'mark.svg' %}" width="42" height="40" alt="">Palani Stores</a>
+ <nav aria-label="Main">
+  <a href="/" class="active">Home</a>
+  <button data-cat="Fashion">Fashion</button>
+  <button data-cat="Electronics">Electronics</button>
+  <button data-cat="Mobiles">Mobiles</button>
+  <button class="studio" data-action="studio"><svg><use href="#cube"/></svg>3D Studio</button>
+ </nav>
+ <div class="tools">
+  <button class="icon" aria-label="Search" data-action="search"><svg><use href="#search"/></svg></button>
+  <button class="icon" aria-label="Wishlist" data-action="wishlist"><svg><use href="#heart"/></svg><span id="wish-dot" hidden></span></button>
+  <button class="icon" aria-label="Shopping bag" data-action="bag"><svg><use href="#bag"/></svg><span id="count">0</span></button>
+ </div>
+</header>
+<main class="shell">
+ <section id="hero" aria-label="Featured collections" aria-roledescription="carousel">
+  <img class="campaign" src="/static/images/hero0.webp" srcset="/static/images/hero0-sm.webp 1280w, /static/images/hero0.webp 2022w" sizes="(max-width:700px) 950px, 95vw" fetchpriority="high" alt="Model wearing the Aero lavender puffer, Vector shades and Orbit Max headphones">
+  <div class="story" aria-live="polite">
+   <div class="kicker"><svg><use href="#spark"/></svg><span>New collection</span></div>
+   <h1>Wear the<br><em>Future.</em></h1>
+   <p>Next-gen fashion, electronics &amp; mobiles.</p>
+   <button class="primary" data-action="shop">Shop now <svg><use href="#up"/></svg></button>
+  </div>
+  <div id="spots"></div>
+  <div class="progress"><strong>01</strong><div><b></b></div>03</div>
+  <div class="controls"><button aria-label="Previous slide" data-slide="-1"><svg class="reverse"><use href="#arrow"/></svg></button><button aria-label="Next slide" data-slide="1"><svg><use href="#arrow"/></svg></button></div>
+ </section>
+ <section id="products" aria-label="Products">
+  <div class="collection">
+   <h2><span>Trending Now</span><svg><use href="#trend"/></svg></h2>
+   <div class="filter">
+    <button data-filter="All" class="selected">All</button>
+    <button data-filter="Fashion">Fashion</button>
+    <button data-filter="Electronics">Electronics</button>
+    <button data-filter="Mobiles">Mobiles</button>
+   </div>
+   <button class="all" data-action="all">View all <svg><use href="#arrow"/></svg></button>
+   <select id="sort" aria-label="Sort products" hidden><option value="">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="new">Newest</option></select>
+  </div>
+  <div id="grid"></div>
+  <button id="more" class="outline" data-action="more">Show more</button>
+ </section>
+</main>
+<footer class="shell"><a class="brand" href="/"><img src="/static/mark.svg" alt="">Palani Stores</a><button class="studio" data-action="studio"><svg><use href="#cube"/></svg>3D Studio</button><a href="/admin/">Store admin</a></footer>
+<dialog id="panel" aria-labelledby="title"></dialog>
+<div hidden>{% csrf_token %}</div>
+{{ products|json_script:"catalog" }}
+</body>
+</html>

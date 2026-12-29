@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }} | Palani Stores{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">Palani Stores</a></div>{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+:root,html[data-theme] { --primary:#6550cc; --secondary:#251c40; --accent:#e5dbff; --header-bg:#151124; --header-link-color:#fff; --button-bg:#6650dc; --default-button-bg:#5536c8; }
+#header{padding-block:20px} #site-name a{font-weight:700;letter-spacing:-1px}
+.dashboard .module {border-radius:12px; overflow:hidden}
+</style>{% endblock %}

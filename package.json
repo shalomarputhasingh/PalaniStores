@@ -1,0 +1,12 @@
+{
+  "name": "palani-stores-studio",
+  "private": true,
+  "scripts": {
+    "build": "esbuild studio/index.js --bundle --minify --format=esm --outfile=static/studio.js",
+    "test": "node studio/cloth.test.mjs"
+  },
+  "devDependencies": {
+    "three": "0.188.0",
+    "esbuild": "0.28.2"
+  }
+}

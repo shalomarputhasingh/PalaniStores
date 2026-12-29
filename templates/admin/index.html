@@ -1,0 +1,7 @@
+{% extends "admin/index.html" %}
+{% block content %}
+{% if perms.shop.add_product %}
+<p style="display:flex;gap:12px;margin:0 0 24px"><a class="button" href="{% url 'admin:shop_product_add' %}">+ Add product</a><a class="button" href="{% url 'admin:shop_product_changelist' %}">Manage catalog</a></p>
+{% endif %}
+{{ block.super }}
+{% endblock %}
