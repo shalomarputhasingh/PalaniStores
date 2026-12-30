@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {skirtSolver} from "./cloth.mjs";
 function exercise(speed) {
  const cols=144,rows=48,points=[];
@@ -26,3 +27,24 @@ console.log({slow,fast});
 assert.ok(fast[0][0]>slow[0][0]+3);
 assert.ok(fast[1][1]>1);
 assert.ok(fast.at(-1)[1]<.5);
+
+// Exercise the exported panels as well as the synthetic cylinder above.
+for(let style=0;style<9;style++){
+ const data=readFileSync(new URL('../static/atelier/skirt-'+(style+10)+'.bin',import.meta.url));
+ const count=data.readUInt32LE(0);
+ assert.equal(count,145*49);
+ const rest=Float32Array.from({length:count*3},(_,k)=>data.readInt16LE(4+k*2)*.01);
+ const panel=rest.slice(),step=skirtSolver(panel,144,48,style);
+ let peak=0,travel=0;
+ for(let frame=0;frame<240;frame++){
+  step(frame<34?.16:0,1/60,frame<18);
+  travel=0;
+  for(let i=panel.length-435;i<panel.length;i++){
+   travel=Math.max(travel,Math.abs(panel[i]-rest[i]));
+  }
+  peak=Math.max(peak,travel);
+  assert.deepEqual(panel.subarray(0,435),rest.subarray(0,435));
+ }
+ assert.ok(panel.every(Number.isFinite));
+ assert.ok(peak>1 && travel<.55,'Motion and settling for dress '+(style+10));
+}

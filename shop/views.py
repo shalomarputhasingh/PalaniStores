@@ -13,7 +13,10 @@ def home(request):
         F("sample").asc(nulls_first=True), "-id"
     )
     assets = settings.BASE_DIR / "static"
-    version = max(p.stat().st_mtime_ns for p in assets.iterdir() if p.is_file())
+    version = max(p.stat().st_mtime_ns for p in [
+        assets / 'store.js', assets / 'store.css', assets / 'studio.js',
+        *assets.glob('*.bin'), *assets.glob('*.webp'), *(assets / 'atelier').glob('*.bin')
+    ])
     return render(request, "home.html", {
         "products": [p.listing() for p in catalog], "revision": version,
     })

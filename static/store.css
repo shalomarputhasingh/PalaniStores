@@ -228,3 +228,8 @@ dialog.drawer{height:100dvh;max-height:100dvh;width:min(460px,100vw);max-width:1
  .looks .option-photo,.looks .photo{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.zoom-photo img{transition:none}}
+.stage.lookbook{background:radial-gradient(ellipse at 28% 35%,#fdfbf8 0,transparent 62%),linear-gradient(175deg,#e0d9d0 0%,#ede9e4 65%,#d9d2c9 81%,#e9e2db 100%)}
+.sculpt-tools{position:absolute;top:12px;left:12px;display:flex;gap:4px;font-size:12px}
+.sculpt-tools button{padding:8px 13px;color:#29262c;background:#ffffffde;border-radius:24px}
+.sculpt-tools button:hover,.sculpt-tools button[aria-pressed=true]{color:#fff;background:#211f28}
+@media(max-width:700px){.sculpt-tools{top:8px;left:8px;font-size:11px}.sculpt-tools button{padding:6px 9px}}

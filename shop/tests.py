@@ -1,4 +1,6 @@
 import json
+from pathlib import Path
+from struct import iter_unpack, unpack_from
 from io import BytesIO
 from tempfile import TemporaryDirectory
 
@@ -29,8 +31,29 @@ class ShopTests(TestCase):
                      "m-lashes", "m-iris", "m-tee", "m-jeans", "m-shoe",
                      "m-shirt", "m-polo", "m-sweater", "m-jacket"):
             self.assertTrue(finders.find(f"{name}.bin"))
-        for name in ("face", "hair", "m-beard", "m-hair", "m-jeans", "m-shoe"):
+        for name in ("m-jeans", "m-shoe", "silk", "denim", "floral", "eyelet"):
             self.assertTrue(finders.find(f"{name}.webp"))
+
+    def test_blender_exports(self):
+        meshes = ["shoes", "m-jeans", "m-tee"]
+        meshes += [prefix + part for prefix in ("", "m-")
+                   for part in ("figure", "iris", "groom", "coiffure")]
+        meshes += [f"{part}-{n}" for n in range(10, 19) for part in ("bodice", "skirt")]
+        for name in meshes:
+            with self.subTest(mesh=name):
+                data = Path(finders.find(f"atelier/{name}.bin")).read_bytes()
+                count, = unpack_from("<I", data)
+                self.assertTrue(0 < count <= 65536)
+                offset = 4 + count * (14 if name.endswith(("figure", "iris", "groom", "coiffure")) else 10)
+                self.assertGreater(len(data), offset)
+                self.assertEqual((len(data) - offset) % 6, 0)
+                self.assertLess(max(i for i, in iter_unpack("<H", data[offset:])), count)
+                if name.startswith("skirt-"):
+                    self.assertEqual(count, 145 * 49)
+                    for row in range(49):
+                        start = 4 + row * 145 * 6
+                        end = start + 144 * 6
+                        self.assertEqual(data[start:start+6], data[end:end+6])
 
     def test_on_model_photos(self):
         samples = [4, 6, 7, *range(10, 24), 25, 26, 27, 55, '55-back']

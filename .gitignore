@@ -23,3 +23,5 @@ node_modules/
 !README.md
 .DS_Store
 Thumbs.db
+*.blend[0-9]*
+atelier/renders/

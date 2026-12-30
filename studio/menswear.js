@@ -34,8 +34,7 @@ export async function mensAssets(id,loadMesh,texture){
   return map;
  });
  return Promise.all([
-  ...['figure','iris','lashes','hair'].map(geometry),
-  ...['m-beard','iris','lashes','m-hair'].map(image),
+  ...['figure','iris','groom','coiffure'].map(geometry),
   geometry('shoe'),image('m-shoe'),geometry('jeans'),image('m-jeans'),
   geometry(top),image('m-'+top+'-ao'),image('m-'+top+'-n'),
   image('m-tee-n'),image('m-tee-ao')
@@ -85,7 +84,7 @@ function drape(mesh,kind,id){
 
 export function outfit(group,id,assets,{accessory,mesh,pipe,panel,material}){
  const [kind,color,denim]=looks[id];
- const [shoes,shoeMap,jeans,jeanMap,top,occlusion,normal,jeanNormal,jeanAO]=assets.slice(8);
+ const [shoes,shoeMap,jeans,jeanMap,top,occlusion,normal,jeanNormal,jeanAO]=assets.slice(4);
  const shoe=accessory(group,shoes,shoeMap,'#fffdfa',0,.56);
  shoe.name='Court sneakers';
  if(id===55){
